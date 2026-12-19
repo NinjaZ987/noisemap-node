@@ -1,2 +1,2 @@
 # noisemap-node
-ESP32 sketch to transmit noise data 
+ESP32 sketch to transmit sound level information over mqtt
