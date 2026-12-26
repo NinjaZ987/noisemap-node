@@ -12,6 +12,6 @@
 #define MQTT_PORT     1883
 #define MQTT_USER     "YOUR_MQTT_USERNAME"
 #define MQTT_PASSWORD "YOUR_MQTT_PASSWORD"
-#define MQTT_CLIENT_ID "esp32-device-01"
+#define MQTT_CLIENT_ID "noisemap_node_1" // ToDo: Replace with a unique client ID for this device
 
 #endif
