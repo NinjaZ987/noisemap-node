@@ -1,29 +1,22 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
-
-
-#ifndef STASSID
-#define STASSID "--"
-#define STAPSK "--"
-#endif
+#include "secrets.h"
 
 
 // ==========================================
 // CONFIGURATION: Update with your network & broker details
 // ==========================================
-const char* ssid = STASSID;
-const char* password = STAPSK;
 
-// Public test MQTT broker (or use your own local broker like Mosquitto, HiveMQ, Adafruit IO, etc.)
+// Public test MQTT broker
 const char* mqtt_server   = "broker.hivemq.com"; 
 const int mqtt_port       = 1883;
 const char* mqtt_user     = "";         // Leave blank if no authentication required
 const char* mqtt_pass     = "";         // Leave blank if no authentication required
-const char* mqtt_topic    = "esp32/sound/decibel";
-const char* mqtt_client_id = "ESP32_Sound_Sensor_Sim";
+const char* mqtt_topic    = "noisemap/decibel";
+const char* mqtt_client_id = "noisemap_node_1";
 
-// Publishing interval: 2000 ms (2 seconds)
-const unsigned long publishInterval = 2000;
+// Publishing interval: 10000 ms (10 seconds)
+const unsigned long publishInterval = 10000;
 unsigned long lastPublishTime = 0;
 
 // WiFi and MQTT Client Setup
@@ -67,9 +60,9 @@ void setupWiFi() {
   delay(10);
   Serial.println();
   Serial.print("Connecting to WiFi: ");
-  Serial.println(ssid);
+  Serial.println(WIFI_SSID);
 
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);

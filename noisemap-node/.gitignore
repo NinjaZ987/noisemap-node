@@ -1,0 +1,9 @@
+# Ignore sensitive credentials
+secrets.h
+
+# Common Arduino / editor artifacts
+*.bin
+*.elf
+*.map
+build/
+.vscode/
